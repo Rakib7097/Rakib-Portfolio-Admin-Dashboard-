@@ -1,0 +1,14 @@
+/* @file sections/experience/experience.css — Experience cards */
+  /* ---------- Experience ---------- */
+  .exp-list{display:grid;gap:16px;max-width:920px;margin:0 auto}
+  .exp-card{padding:28px;display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start}
+  .exp-when{font-weight:400;color:var(--orange);font-size:14px;letter-spacing:.02em}
+  .exp-when small{display:block;color:var(--muted);font-weight:400;margin-top:5px;font-size:13px}
+  .exp-card h3{font-size:24px}
+  .exp-card .co{color:var(--muted);font-weight:400;margin-top:4px}
+  .exp-card p.desc{color:var(--muted);margin-top:10px;font-size:15px;line-height:1.6}
+  .exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .exp-tags i{font-style:normal;font-size:12px;font-weight:400;color:var(--muted);background:var(--bg-soft);padding:5px 10px;border-radius:999px}
+  .about-copy{max-width:920px;margin:0 auto 22px;text-align:center}
+  .about-copy p{color:var(--muted);font-size:17px;line-height:1.65;max-width:760px;margin:14px auto 0}
+  @media(max-width:760px){.skills-grid{grid-template-columns:1fr}.exp-card{grid-template-columns:1fr;gap:10px}}

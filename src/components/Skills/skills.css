@@ -1,0 +1,71 @@
+/* @file sections/skills/skills.css — Skills & Expertise premium cards */
+  /* ---------- Skills — premium ---------- */
+  /* Elegant white cards on the lime/mint theme: a lime-to-lime gradient border,
+     soft layered shadows with a faint lime glow, a gentle floating bob and a
+     deeper hover elevation. The float animates the independent `translate`
+     property, so it never fights the .rv reveal transform or the hover lift.
+     Card heads pair a gradient icon tile with the Medium (500) Creato Display
+     heading and a small count pill; every chip carries a professional icon —
+     official brand logos in their original colours for the tools, clean line
+     icons in lime-tinted discs for the expertise items — and lifts with a
+     lime gradient tint on hover. Chips stagger in when the card reveals. */
+  #skills .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  #skills .skill-card{position:relative;overflow:hidden;padding:34px 32px 32px;border-radius:28px;border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,rgba(93,252,69,.65),rgba(204,252,62,.38) 38%,rgba(20,40,0,.08) 72%,rgba(93,252,69,.30)) border-box;box-shadow:none;animation:skillFloat 7.5s ease-in-out infinite;transition:opacity .7s ease,transform .55s cubic-bezier(.22,1,.36,1),border-color .4s ease}
+  #skills .skill-card:nth-child(2){animation-duration:8.6s;animation-delay:-3.8s}
+  @keyframes skillFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+  #skills .skill-card::before{content:"";position:absolute;top:-72px;right:-72px;width:196px;height:196px;border-radius:50%;background:radial-gradient(circle,rgba(160,245,70,.22),rgba(160,245,70,0) 70%);pointer-events:none}
+  #skills .skill-card:hover{transform:translateY(-4px);box-shadow:none}
+  
+  #skills .skill-card-head{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  #skills .skill-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+  #skills .skill-ic svg{width:23px;height:23px}
+  #skills .skill-ic.lime{background:linear-gradient(135deg,#5DFC45,#97FC3E 55%,#CCFC3E);color:#162600;box-shadow:none}
+  #skills .skill-ic.dark{background:#111111;color:#B9FC3E;border:1px solid var(--line);box-shadow:none}
+  #skills .skill-card h3{font-size:23px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+  #skills .skill-count{margin-left:auto;flex:none;font-size:12px;font-weight:400;letter-spacing:.03em;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+  #skills .expertise{position:relative;display:flex;flex-wrap:wrap;gap:9px}
+  #skills .expertise>span{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:400;line-height:1.25;color:var(--ink-2);background-color:var(--card-2);border:1px solid var(--line);padding:7px 15px 7px 7px;border-radius:999px;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .35s ease,background-color .35s ease}
+  #skills .expertise>span:hover{transform:translateY(-2px);background-image:linear-gradient(90deg,rgba(93,252,69,.16),rgba(204,252,62,.16));border-color:rgba(110,200,30,.55);box-shadow:none}
+  #skills .brand-ic{width:27px;height:27px;border-radius:8px;overflow:hidden;display:grid;place-items:center;flex:none;box-shadow:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  #skills .brand-ic svg{display:block}
+  #skills .brand-ic.figma{background:#F2F2F2}
+  
+  #skills .skill-ic-sm{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(93,252,69,.28),rgba(204,252,62,.28));border:1px solid rgba(101,180,20,.22);color:#3D6B00;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  #skills .skill-ic-sm svg{width:14.5px;height:14.5px}
+  
+  #skills .expertise>span:hover .brand-ic,#skills .expertise>span:hover .skill-ic-sm{transform:scale(1.1) rotate(-3deg)}
+  #skills .skill-desc{position:relative;color:var(--muted);font-size:15.5px;font-weight:400;line-height:1.65;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  /* Chip stagger on scroll reveal — animation only, base state stays visible */
+  #skills .skill-card.rv.in .expertise>span{animation:skillChipIn .55s cubic-bezier(.22,1,.36,1) backwards}
+  #skills .skill-card.rv.in .expertise>span:nth-child(2){animation-delay:.06s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(3){animation-delay:.12s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(4){animation-delay:.18s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(5){animation-delay:.24s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(6){animation-delay:.30s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(7){animation-delay:.36s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(8){animation-delay:.42s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(9){animation-delay:.48s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(10){animation-delay:.54s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(11){animation-delay:.60s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(12){animation-delay:.66s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(13){animation-delay:.72s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(14){animation-delay:.78s}
+  #skills .skill-card.rv.in .expertise>span:nth-child(15){animation-delay:.84s}
+  @keyframes skillChipIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+  .skill{margin-bottom:18px}
+  .skill:last-child{margin-bottom:0}
+  .skill-top{display:flex;justify-content:space-between;gap:12px;font-weight:400;font-size:15px;margin-bottom:8px}
+  .skill-top span:last-child{color:var(--orange);font-weight:400}
+  .bar{height:10px;border-radius:999px;background:var(--bg-soft);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--orange-2));width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+  .rv.in .bar i{width:var(--w)}
+  @media(max-width:760px){ #skills .skills-grid{grid-template-columns:1fr} #skills .skill-card{padding:26px 22px 24px} }
+  @media(max-width:480px){ #skills .skill-count{display:none} #skills .skill-card h3{font-size:21px} }
+  @media (prefers-reduced-motion: reduce){
+    #skills .skill-card{animation:none;transition:none}
+    #skills .skill-card:hover{transform:none}
+    #skills .expertise>span{transition:none}
+    #skills .expertise>span:hover{transform:none}
+    #skills .skill-card.rv.in .expertise>span{animation:none}
+    #skills .expertise>span:hover .brand-ic,#skills .expertise>span:hover .skill-ic-sm{transform:none}
+  }

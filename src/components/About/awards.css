@@ -1,0 +1,7 @@
+/* @file sections/about/awards.css — Award row (used inside the About / Experience area) */
+  /* ---------- Awards ---------- */
+  .award-row{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:26px 30px;margin-bottom:14px;transition:transform .4s cubic-bezier(.22,1,.36,1), border-color .3s ease}
+  .award-row:hover{transform:translateY(-2px);border-color:#D8D8D2}
+  .award-row .org{color:var(--muted);font-weight:400;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+  .award-row .name{font-family:var(--font-d);font-weight:500;font-size:clamp(21px,3vw,34px);letter-spacing:.01em;color:var(--ink-2);text-align:center}
+  .award-row .proj{color:var(--muted);font-size:14.5px;text-align:right}

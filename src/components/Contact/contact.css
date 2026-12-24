@@ -1,0 +1,11 @@
+/* @file sections/contact/contact.css — Final CTA banner + WhatsApp button */
+  /* ---------- CTA / Footer ---------- */
+  .cta{background:#0E0E0E;border-radius:32px;color:#fff;padding:56px 40px;text-align:center;position:relative;overflow:hidden;box-shadow:none}
+  .cta::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);top:-260px;left:50%;transform:translateX(-50%)}
+  .cta h2{color:#fff;font-size:clamp(32px,4.4vw,52px);position:relative;max-width:640px;margin:16px auto 0}
+  .cta p{color:#A9A9A3;position:relative;max-width:480px;margin:16px auto 0}
+  .cta .row{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .cta .slots{background:#1C1C1C;border-color:#2E2E2C;color:#EDEDEA}
+  .btn-wa{background:#25D366;color:#fff;border-color:transparent;padding:10px 20px}
+  .btn-wa:hover{transform:translateY(-2px)}
+  .btn-wa svg{width:20px;height:20px;fill:currentColor;display:block;flex:none}

@@ -1,0 +1,38 @@
+/* @file shared/finishing.css — Flat finish + fluid motion polish (site-wide, loaded last) */
+  /* ---------- Flat finish + fluid motion (site-wide) ----------
+     Clean flat appearance: no box-shadow or text-shadow anywhere — cards,
+     header, buttons, panels and icons separate with 1px borders and
+     background contrast instead. No edge-fade masks either: the logo row,
+     the 3D carousel, the tools marquee and the testimonial rows all run
+     fully clear to their edges, with no gradient fade that reads as a
+     shadow. All continuous motion runs on the GPU compositor (transform /
+     opacity only) with one shared fluid easing, so marquees, reveals and
+     hovers glide without jank. */
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .logo-track,.tools-track,.testi-track{will-change:transform}
+  @media (prefers-reduced-motion: reduce){ .logo-track,.tools-track,.testi-track{will-change:auto} }
+  /* Fluid motion pass — every interactive element eases on the shared fluid
+     curve instead of snapping: nav and footer links, the mobile menu, the
+     social buttons, the lightbox and modal controls, and the form fields.
+     Reveals run a touch longer and softer, and the modal, mobile menu and
+     lightbox fade/rise in gently rather than appearing instantly. */
+  .nav-links a{transition:background-color .38s var(--ease-soft),color .38s var(--ease-soft)}
+  .mobile-menu a{transition:background-color .38s var(--ease-soft)}
+  .foot nav a{transition:color .38s var(--ease-soft),background-color .38s var(--ease-soft)}
+  .socials a{transition:background-color .38s var(--ease-soft),color .38s var(--ease-soft),border-color .38s var(--ease-soft),transform .38s var(--ease-fluid)}
+  .socials a:hover{transform:translateY(-2px)}
+  .lb-close,.lb-nav{transition:background-color .35s var(--ease-soft),color .35s var(--ease-soft)}
+  .m-close{transition:background-color .35s var(--ease-soft),border-color .35s var(--ease-soft)}
+  .field input,.field select,.field textarea{transition:border-color .35s var(--ease-soft),background-color .35s var(--ease-soft)}
+  .rv{transition:opacity 1s var(--ease-fluid),transform 1s var(--ease-fluid)}
+  .modal-back.open{animation:lbFade .4s var(--ease-soft) both}
+  .modal-back.open .modal{animation:modalIn .55s var(--ease-fluid) both}
+  @keyframes modalIn{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+  .mobile-menu.open{animation:menuIn .4s var(--ease-fluid) both}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .lb-back.open{animation:lbFade .4s var(--ease-soft) both}
+  @keyframes lbFade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    .modal-back.open,.modal-back.open .modal,.mobile-menu.open,.lb-back.open{animation:none}
+    .socials a:hover{transform:none}
+  }

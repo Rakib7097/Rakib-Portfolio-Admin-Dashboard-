@@ -1,0 +1,10 @@
+/* @file shared/animations.css — Scroll-reveal animation */
+  /* ---------- Reveal ---------- */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+  .rv.in{opacity:1;transform:none;will-change:auto}
+  .step.rv.in.tilt-l{transform:rotate(-2.4deg)} .step.rv.in.tilt-r{transform:rotate(2.4deg)}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+    .step.tilt-l,.step.tilt-r{transform:none}
+  }

@@ -1,0 +1,36 @@
+/* @file shared/responsive.css — Site-wide responsive breakpoints */
+  /* ---------- Responsive ---------- */
+  @media(max-width:1020px){
+    .hero-grid{grid-template-columns:1fr}
+    .profile-photo{aspect-ratio:16/10}
+    .profile-photo img{object-position:center 22%}
+    .bento{grid-template-columns:1fr 1fr}
+    .bento-orange{grid-column:1/-1}
+    .bento-2{grid-template-columns:1fr 1fr}
+    .publish-card{grid-column:1/-1}
+    .testi-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .nav-links{display:none}.menu-btn{display:grid}
+    .section{padding:62px 0 4px}
+    .hero{padding-top:20px}
+    .hero-main{padding:24px 20px 26px}
+    .proj-grid{grid-template-columns:1fr}
+    .bento,.bento-2{grid-template-columns:1fr}
+    .process-grid{grid-template-columns:1fr}
+    .step.tilt-l,.step.tilt-r{transform:none}
+    .step.rv.in.tilt-l,.step.rv.in.tilt-r{transform:none}
+    .price-grid{grid-template-columns:1fr}
+    .testi-grid{grid-template-columns:1fr}
+    .award-row{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px}
+    .award-row .proj{text-align:center}
+    .cta{padding:42px 22px}
+    .scroll-hint span.lbl{display:none}
+  }
+  @media(max-width:480px){
+    .nav-shell{padding:0 var(--page-pad)}
+    .nav{padding:8px 8px 8px 12px;gap:8px}
+    .brand{font-size:19px;gap:8px}
+    .brand-mark{width:32px;height:32px;font-size:18px}
+    .btn-outline.btn-sm{padding:8px 14px;font-size:13.5px}
+  }

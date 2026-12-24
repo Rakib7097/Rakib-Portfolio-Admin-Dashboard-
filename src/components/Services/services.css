@@ -1,0 +1,79 @@
+/* @file sections/services/services.css — Services folder cards + tools marquee */
+  /* ---------- Services — folder cards ---------- */
+  /* Centred head in the reference style: black "Services" pill, his own heading and
+     intro, the Start a Project button and the tools marquee kept from the old layout. */
+  /* Folder panels carry the Start a Project button gradient (green-to-lime
+     #5DFC45 → #97FC3E → #CCFC3E), identical in light and dark mode just like the
+     button itself; the tab runs a touch deeper so the folder silhouette and the
+     white preview sheets stay clearly defined against the bright gradient. */
+  #services{--fold-back:linear-gradient(120deg,#5DFC45 0%,#97FC3E 50%,#CCFC3E 100%);--fold-front:linear-gradient(90deg,#5DFC45 0%,#97FC3E 50%,#CCFC3E 100%);--fold-tab:linear-gradient(180deg,#4BF03A,#86F53C);--fold-line:rgba(38,90,0,.22)}
+  .label-dark{background:#000000;color:#FFFFFF;border-color:#000000}
+  
+  .svc-actions{display:flex;flex-direction:column;align-items:center}
+  .svc-actions .tools{margin:30px auto 0}
+  .tools{margin-top:34px;overflow:hidden;max-width:min(480px,100%)}
+  .tools-track{display:flex;gap:10px;width:max-content;animation:marquee 52s linear infinite;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+  .tools:hover .tools-track{animation-play-state:paused}
+  @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  .tool{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-weight:400;font-size:14.5px;box-shadow:none;white-space:nowrap}
+  .tool .t-ic{width:24px;height:24px;border-radius:6px;background:#111;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:400;font-family:var(--font-d)}
+  .tool .t-logo{width:24px;height:24px;flex:none;display:grid;place-items:center}
+  .tool .t-logo svg{display:block;flex:none}
+  /* Folder cards — clean 2-column grid (1 column on mobile); the fifth card spans
+     the row on desktop so the grid stays balanced. White rounded cards, folder in
+     the centre, service name and his description below. */
+  .svc-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:none;padding:52px 30px 38px;text-align:center}
+  .fcard h3{font-size:24px;margin-top:32px}
+  .fcard p{color:var(--muted);font-size:15px;line-height:1.55;margin:10px auto 0;max-width:400px}
+  @media(min-width:761px){ .svc-fgrid .fcard:last-child{grid-column:1/-1} }
+  @media(max-width:760px){ .svc-fgrid{grid-template-columns:1fr} .fcard{padding:46px 20px 32px} }
+  /* Staggered fade-up: delays ride the one-time .rv entrance transition only */
+  .svc-fgrid .fcard:nth-child(2){transition-delay:.09s}
+  .svc-fgrid .fcard:nth-child(3){transition-delay:.18s}
+  .svc-fgrid .fcard:nth-child(4){transition-delay:.27s}
+  .svc-fgrid .fcard:nth-child(5){transition-delay:.36s}
+  /* The folder — grey back panel with tab, preview sheets tucked inside, white front
+     panel. At rest the sheets sit hidden inside with only their top edges peeking
+     above the back panel; on hover (fine pointers) or tap (.fan, toggled in JS) they
+     spring up out of the folder and fan out with a stagger — left sheet tilting left,
+     centre rising highest, right sheet tilting right — while the front panel tips
+     open; on mouse-leave everything reverses smoothly back into the folder. */
+  .folder{position:relative;width:236px;max-width:78vw;height:176px;margin:0 auto;perspective:700px}
+  .fback{position:absolute;left:0;right:0;bottom:0;height:76%;background:var(--fold-back);border:1px solid var(--fold-line);border-radius:14px;z-index:1}
+  .fback::before{content:"";position:absolute;top:-13px;left:0;width:44%;height:16px;background:var(--fold-tab);border:1px solid var(--fold-line);border-bottom:none;border-radius:10px 16px 0 0}
+  /* Base transition is the closing one: a smooth .45s ease back into the folder,
+     delayed in reverse order (centre first, outers last) so the fan folds away. */
+  .fsheet{position:absolute;left:50%;bottom:56px;width:96px;height:118px;margin-left:-48px;background:#FFFFFF;border:1px solid rgba(0,0,0,.07);border-radius:9px;box-shadow:none;overflow:hidden;display:grid;place-items:center;z-index:2;transform-origin:50% 92%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .fsheet img{pointer-events:none}
+  .fsheet.cover img{width:100%;height:100%;object-fit:cover}
+  /* Square full-design sheets (Logo Design, Social Media Design and Print & Packaging folders) — the
+     supplied 1:1 designs fill a square sheet edge-to-edge at their original
+     proportions, so each design is shown whole with its own colours and
+     background untouched: no filter, recolour, grayscale or distortion. bottom
+     is raised by the height difference (118px → 96px) so the sheets peek above
+     the folder and fan out to exactly the same line as the portrait sheets in
+     the other folders. */
+  .fsheet.sq{height:96px;bottom:78px}
+  .fsheet.sq img{width:100%;height:100%;object-fit:cover;display:block}
+  .fsheet.logo img{max-width:80%;max-height:62%;width:auto;height:auto;object-fit:contain}
+  .fsheet.s1{transform:translateY(30px) rotate(-4deg);transition-delay:.1s}
+  .fsheet.s2{transform:translateY(30px);transition-delay:.05s}
+  .fsheet.s3{transform:translateY(30px) rotate(4deg)}
+  .ffront{position:absolute;left:0;right:0;bottom:0;height:58%;background:var(--fold-front);border:1px solid var(--fold-line);border-radius:13px;box-shadow:none;z-index:3;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  /* Open state — quick springy pop (.55s, small overshoot, no aggressive bounce):
+     sheets rise, fan and scale up slightly with a softer, deeper shadow, staggered
+     left → centre → right; the folder front tips open as they emerge. */
+  @media (hover:hover) and (pointer:fine){
+    .fcard:hover .fsheet{box-shadow:none;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+    .fcard:hover .fsheet.s1{transform:translate(-62px,-20px) rotate(-13deg) scale(1.07);transition-delay:0s}
+    .fcard:hover .fsheet.s2{transform:translateY(-34px) scale(1.09);transition-delay:.06s}
+    .fcard:hover .fsheet.s3{transform:translate(62px,-20px) rotate(13deg) scale(1.07);transition-delay:.12s}
+    .fcard:hover .ffront{transform:rotateX(-8deg)}
+  }
+  .fcard.fan .fsheet{box-shadow:none;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+  .fcard.fan .fsheet.s1{transform:translate(-62px,-20px) rotate(-13deg) scale(1.07);transition-delay:0s}
+  .fcard.fan .fsheet.s2{transform:translateY(-34px) scale(1.09);transition-delay:.06s}
+  .fcard.fan .fsheet.s3{transform:translate(62px,-20px) rotate(13deg) scale(1.07);transition-delay:.12s}
+  .fcard.fan .ffront{transform:rotateX(-8deg)}
+  @media (prefers-reduced-motion: reduce){ .fsheet,.ffront{transition:none} }

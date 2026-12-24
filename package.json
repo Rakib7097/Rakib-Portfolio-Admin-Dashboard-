@@ -1,0 +1,39 @@
+{
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.562.0",
+    "mongoose": "^9.0.1",
+    "multer": "^2.0.2"
+  },
+  "description": "Md. Rakib portfolio (madebyrakib.vercel.app) with Donezo-style Admin Dashboard \u2014 React + Vite + Tailwind, Express serverless API, MongoDB Atlas, Cloudinary",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5",
+    "@tailwindcss/vite": "^4.1.18",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.1.18"
+  },
+  "name": "madebyrakib-portfolio-admin",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "node server/index.js",
+    "dev:full": "concurrently \"npm run dev:api\" \"npm run dev\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "seed": "node scripts/seed.js",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,56 @@
+/* @file sections/testimonials/testimonials.css — Testimonials dual-direction marquee */
+  /* ---------- Testimonials — dual-direction marquee ---------- */
+  /* Two horizontal rows glide continuously in opposite directions at a slow,
+     constant pace, exactly like the reference video: the top row drifts left,
+     the bottom row drifts right. The marquee is FULL-BLEED: the section head
+     stays in the centred page column, but the rows start at the extreme left
+     edge of the page and run to the extreme right edge (the section itself is
+     not wrapped in .wrap, and the rows carry no side padding). Each track
+     holds its 3 cards four times and shifts by exactly -25% (one full set),
+     so the loop is seamless and the track always covers the full width, even
+     on wide screens. Cards keep their width and the same design and 24px
+     corners, but are compact in height (244px minimum) with tightened
+     padding and spacing so the text stays clean and readable. Cards stay fully clear edge to
+     edge with no fade mask and no shadow. Hover, keyboard focus or touch
+     pauses the glide; reduced motion falls back to a static wrapped grid
+     with the duplicate cards hidden. */
+  #testimonials .section-head .label{font-weight:400}
+  .testi-marquee{display:flex;flex-direction:column;gap:14px;max-width:100%}
+  .testi-row{overflow:hidden;padding:4px 0}
+  .testi-track{display:flex;gap:18px;width:max-content;padding-right:18px;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden;animation:testiLeft 56s linear infinite}
+  .testi-track--right{animation-name:testiRight;animation-duration:56s}
+  @keyframes testiLeft{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
+  @keyframes testiRight{from{transform:translate3d(-25%,0,0)}to{transform:translate3d(0,0,0)}}
+  .testi-marquee:hover .testi-track,.testi-marquee:focus-within .testi-track,.testi-marquee.is-paused .testi-track{animation-play-state:paused}
+  #testimonials .t-card{flex:none;width:min(344px,84vw);transition:transform .45s cubic-bezier(.22,1,.36,1);backface-visibility:hidden}
+  @media (hover:hover) and (pointer:fine){ #testimonials .t-card:hover{transform:translateY(-4px);box-shadow:none} }
+  @media (prefers-reduced-motion: reduce){
+    .testi-row{overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}
+    .testi-track,.testi-track--right{animation:none!important;transform:none!important;width:100%;flex-wrap:wrap;padding-right:0}
+    #testimonials .t-card{flex:1 1 300px;width:auto}
+    .testi-track .t-card[aria-hidden="true"]{display:none}
+  }
+  .t-card{border-radius:24px;overflow:hidden;box-shadow:none;border:1px solid var(--line);display:flex;flex-direction:column;min-height:244px}
+  .t-sample{align-self:flex-start;background:#FFFFFF;color:#000000;border:1px solid rgba(0,0,0,.25);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+  .t-photo .t-sample{margin-bottom:auto;background:rgba(255,255,255,.16);color:#FFFFFF;border-color:rgba(255,255,255,.45)}
+  .t-photo{position:relative;color:#fff;padding:18px 20px;justify-content:flex-end}
+  .t-photo::before{content:attr(data-initials);position:absolute;top:31%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-d);font-size:54px;font-weight:500;color:rgba(255,255,255,.28)}
+  .t-photo q{font-size:15.5px;font-weight:400;line-height:1.5;quotes:"“" "”";position:relative}
+  .t-photo .who{margin-top:10px;position:relative;display:flex;align-items:center;gap:12px}
+  .t-photo .who>div{min-width:0}
+  .t-photo .who b{display:block;font-family:var(--font-d);font-size:17px}
+  .t-photo .who span{font-size:13px;opacity:.85}
+  .g1{background:linear-gradient(165deg,#2B2B2B,#000000 70%)}
+  .g2{background:linear-gradient(165deg,#5A5A5A,#111111 75%)}
+  .g3{background:linear-gradient(165deg,#1A1A1A,#000000 70%)}
+  .t-text{background:var(--card);padding:18px 20px}
+  .t-text q{font-size:15.5px;font-weight:400;line-height:1.5;color:var(--ink-2);quotes:"“" "”"}
+  .t-text .stars{margin-top:10px}
+  .t-who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px}
+  .avatar{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-d);font-weight:400;color:#fff;flex:none;font-size:15px}
+  .avatar svg{width:24px;height:24px;display:block}
+  .t-who .avatar,.t-photo .who .avatar{color:#FFFFFF}
+  .a1{background:#000000}.a2{background:var(--orange)}.a3{background:#444444}.a4{background:#666666}
+  .a-dark{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#FFFFFF;opacity:1}
+  .t-who b{display:block;font-family:var(--font-d);font-size:16.5px}
+  .t-who span{font-size:13px;color:var(--muted)}

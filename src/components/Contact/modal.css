@@ -1,0 +1,21 @@
+/* @file sections/contact/modal.css — Contact / booking modal + toast */
+  /* ---------- Modal ---------- */
+  .modal-back{position:fixed;inset:0;background:rgba(12,12,12,.55);backdrop-filter:blur(4px);z-index:90;display:none;align-items:flex-end;justify-content:center;padding:0}
+  .modal-back.open{display:flex}
+  .modal{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:28px;box-shadow:none}
+  @media(min-width:640px){.modal-back{align-items:center;padding:20px}.modal{border-radius:26px}}
+  .modal h3{font-size:27px}
+  .modal .sub{color:var(--muted);margin-top:8px;font-size:15px}
+  .m-close{float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card-2);cursor:pointer;font-size:17px}
+  .field{margin-top:16px}
+  .field label{display:block;font-size:13.5px;font-weight:400;margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:12px;padding:12px 14px;font-family:var(--font-b);font-size:15px;min-height:48px}
+  .field textarea{min-height:96px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+  .m-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .success-box{display:none;background:var(--orange-soft);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+  .success-box.show{display:block}
+  .success-box b{font-family:var(--font-d)}
+  .success-box p{color:var(--muted);font-size:14px;margin-top:6px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#111;color:#fff;font-weight:400;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:none;z-index:120;transition:transform .5s cubic-bezier(.22,1,.36,1);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}

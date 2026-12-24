@@ -1,0 +1,52 @@
+/* Tailwind utilities WITHOUT preflight, so the portfolio's own CSS is untouched. */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --color-brand-950: #06351f;
+  --color-brand-900: #07472a;
+  --color-brand-800: #0a5c36;
+  --color-brand-700: #0d7245;
+  --color-brand-600: #128a53;
+  --color-brand-500: #18a465;
+  --color-brand-400: #35bd7d;
+  --color-brand-100: #dcf3e5;
+  --color-brand-50: #eef8f1;
+}
+
+.admin-root {
+  font-family: "Inter", ui-sans-system, system-ui, sans-serif;
+  background: #e8eae8;
+  color: #101613;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+.admin-root button,
+.admin-root input,
+.admin-root select,
+.admin-root textarea { font-family: inherit; }
+:where(.admin-root) button { cursor: pointer; background: none; border: none; padding: 0; }
+:where(.admin-root) h1, :where(.admin-root) h2, :where(.admin-root) h3 { font-family: inherit; letter-spacing: -0.02em; color: inherit; }
+
+.admin-root .hatch {
+  background-color: #f4f6f4;
+  background-image: repeating-linear-gradient(135deg, #9aa79e 0 2px, transparent 2px 7px);
+}
+.admin-root .dark-waves {
+  background:
+    radial-gradient(ellipse 90% 55% at 85% 115%, rgba(24,164,101,.75), transparent 62%),
+    radial-gradient(ellipse 75% 48% at 105% 88%, rgba(10,92,54,.95), transparent 66%),
+    radial-gradient(ellipse 65% 42% at 78% 125%, rgba(53,189,125,.55), transparent 60%),
+    linear-gradient(145deg, #052e1b, #073d24 55%, #052416);
+}
+.admin-root .green-card {
+  background:
+    radial-gradient(ellipse 80% 90% at 110% -10%, rgba(90,220,150,.5), transparent 58%),
+    linear-gradient(140deg, #0d7a47, #07522f 72%);
+}
+@keyframes admin-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.admin-root .rise { animation: admin-rise .45s ease both; }
+@keyframes admin-modal { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.admin-root .modal-in { animation: admin-modal .25s ease both; }

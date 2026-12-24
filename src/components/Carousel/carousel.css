@@ -1,0 +1,37 @@
+/* @file sections/carousel/carousel.css — 3D coverflow carousel below the logo row */
+  /* ---------- 3D coverflow carousel — directly below the logo row ----------
+     The carousel sits directly on the site's background gradient — NO panel,
+     NO heading, NO caption, NO counter, NO prev/next buttons. Cards show
+     Md. Rakib's 9 designs from his Drive folder at their original 1:1 square
+     proportions (1080×1080), so each design is shown whole, never cropped.
+     The centre card is large, flat and front-facing with ~22px corners.
+     Side cards sit in a tight arc and SHRINK with distance — heights ≈ 61% /
+     47% / 35% of the centre card at 1 / 2 / 3 steps out — while turning away
+     ≈ 73° / 80° / 85°, so each neighbour reads as a narrow turned sliver a
+     few px from the centre card, the next tucked behind it, the third near
+     edge-on; the ring wraps and fades at the far edges. No darkening on side
+     cards. Motion is one continuous glide — cards flatten and grow as they
+     arrive at the centre, then turn and shrink away — plus drag/swipe with
+     throw momentum, a click on a side card glides it to the centre, grab /
+     grabbing cursor, pause on hover. Per-offset curves live in the script
+     below. */
+  .c3d{--cw:min(360px,72vw);margin-top:28px}
+  .c3d-stage{position:relative;height:calc(var(--cw)*1 + 56px);perspective:1400px;perspective-origin:50% 50%;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+  .c3d-stage.grabbing{cursor:grabbing}
+  .c3d-card{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:1/1;padding:0;margin:0;border:1px solid rgba(0,0,0,.10);border-radius:22px;overflow:hidden;background:#111111;cursor:pointer;will-change:transform,opacity}
+  .c3d-card img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;pointer-events:none;-webkit-user-drag:none}
+  .c3d-card.is-center{box-shadow:none;cursor:grab}
+  
+  @media(max-width:760px){.c3d{margin-top:22px}.c3d-stage{perspective:1000px}.c3d-card{border-radius:18px}}
+  .scroll-hint{display:flex;align-items:center;gap:18px;max-width:620px;margin:54px auto 0;color:var(--muted);font-size:13.5px;font-weight:400}
+  .scroll-hint .line{flex:1;height:1px;background:var(--line)}
+  a.scroll-hint{cursor:pointer}
+  a.scroll-hint:focus-visible{outline:2px solid var(--ink);outline-offset:5px;border-radius:10px}
+  .mouse{width:22px;height:34px;border:2px solid var(--muted-2);border-radius:12px;position:relative;flex:none;animation:mouseBob 3.2s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+  @keyframes mouseBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+  .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:4px;height:7px;border-radius:4px;background:var(--muted-2);animation:wheel 3.2s cubic-bezier(.45,0,.55,1) infinite;will-change:transform,opacity}
+  @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}55%{opacity:0;transform:translate(-50%,9px)}100%{opacity:0;transform:translate(-50%,0)}}
+  @media (prefers-reduced-motion: reduce){.mouse,.mouse::after{animation:none}}
+  /* Shared fade-up keyframes for the profile-card statistics reveal */
+  @keyframes statsIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes statsItemIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}

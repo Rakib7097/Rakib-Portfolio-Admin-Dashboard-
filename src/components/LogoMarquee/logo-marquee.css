@@ -1,0 +1,28 @@
+/* @file sections/logo-marquee/logo-marquee.css — Client logo marquee row */
+  /* Logo row — Framer Motion-style: spring stagger-in, infinite marquee loop, spring hover */
+  .logo-row{position:relative;overflow:hidden;opacity:.6;filter:grayscale(1);padding:8px 0}
+  .logo-track{display:flex;align-items:center;gap:54px;width:max-content;padding-right:54px;animation:logoMarquee 30s linear infinite;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+  .logo-row:hover .logo-track,.logo-row:focus-within .logo-track{animation-play-state:paused}
+  @keyframes logoMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  .logo-item{display:flex;align-items:center;gap:8px;font-family:var(--font-d);font-weight:400;font-size:17px;color:var(--ink-2);flex:none;transition:transform .38s cubic-bezier(.22,1,.36,1),color .25s ease}
+  .logo-item svg{width:26px;height:26px;flex:none;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+  .logo-item img{height:40px;width:auto;flex:none;display:block;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+  .logo-item:hover img{transform:scale(1.12) rotate(-2deg)}
+  
+  @media(max-width:760px){.logo-item img{height:32px}}
+  .worked.in .logo-item{animation:logoPop .8s cubic-bezier(.22,1,.36,1) backwards}
+  .worked.in .logo-track .logo-item:nth-child(1){animation-delay:.02s}
+  .worked.in .logo-track .logo-item:nth-child(2){animation-delay:.10s}
+  .worked.in .logo-track .logo-item:nth-child(3){animation-delay:.18s}
+  .worked.in .logo-track .logo-item:nth-child(4){animation-delay:.26s}
+  .worked.in .logo-track .logo-item:nth-child(5){animation-delay:.34s}
+  .worked.in .logo-track .logo-item:nth-child(6){animation-delay:.42s}
+  .worked.in .logo-track .logo-item:nth-child(7){animation-delay:.50s}
+  .worked.in .logo-track .logo-item:nth-child(8){animation-delay:.58s}
+  .worked.in .logo-track .logo-item:nth-child(9){animation-delay:.66s}
+  .worked.in .logo-track .logo-item:nth-child(10){animation-delay:.74s}
+  @keyframes logoPop{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .logo-item:hover{transform:translateY(-4px) scale(1.07);color:var(--ink)}
+  .logo-item:hover svg{transform:scale(1.15) rotate(-6deg)}
+  @media(max-width:760px){.logo-track{gap:38px;padding-right:38px;animation-duration:30s}}
+  @media (prefers-reduced-motion: reduce){.logo-track{animation:none;width:100%;flex-wrap:wrap;justify-content:center;padding-right:0}.logo-track .logo-item[aria-hidden="true"]{display:none}.worked.in .logo-item{animation:none}}

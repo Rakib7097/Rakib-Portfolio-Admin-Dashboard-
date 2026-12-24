@@ -1,0 +1,55 @@
+/* @file sections/header/header.css — Sticky floating-pill navigation bar + mobile menu */
+  /* ---------- Nav — floating pill header, aligned to the hero section ----------
+     One aligned unit with the hero below: the bar lives IN FLOW as a sticky
+     header inside the same shared page column (.wrap values: 1240px wide,
+     20px side padding), so its left/right edges match the hero cards' edges
+     exactly at every width — a fixed bar is centred on the viewport including
+     the scrollbar while the hero is centred on the content width, which let
+     the two drift a few px apart. The bar keeps its design size: 74px tall,
+     18px corners, soft shadow, 16px above it and a consistent 28px gap to the
+     hero cards below (20px on mobile). It sticks 16px from the top on scroll.
+     Inside, the three zones are placed in explicit grid columns (brand 1,
+     links 2, actions 3) so Contact Me / the menu button stay flush right even
+     on mobile, where the hidden links would otherwise collapse the middle
+     column and pull the actions away from the right edge. R mark + name left,
+     nav centred with the active link on a light-grey pill, outlined pill
+     Contact Me button right. */
+  .nav-shell{position:sticky;top:16px;z-index:60;width:100%;max-width:var(--page-w);margin:16px auto 0;padding:0 var(--page-pad)}
+  .nav{width:100%;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;height:74px;padding:0 14px 0 20px}
+  .brand{grid-column:1;display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:500;font-size:20px;letter-spacing:-.02em;min-height:40px;justify-self:start;white-space:nowrap}
+  .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#000000,#333333);display:grid;place-items:center;color:#fff;font-family:var(--font-d);font-weight:500;font-size:20px;font-style:italic;box-shadow:none;flex:none}
+  .nav .brand-mark{background:#000000;box-shadow:none}
+  
+  .nav-links{grid-column:2;display:flex;align-items:center;gap:4px;justify-self:center}
+  .nav-links a{padding:9px 15px;border-radius:12px;font-weight:400;color:var(--muted);font-size:15px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+  .nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--bg-soft)}
+  .nav-links a.active{font-weight:500}
+  .nav-actions{grid-column:3;display:flex;gap:8px;align-items:center;justify-self:end}
+  .nav .nav-contact{border-radius:999px;min-height:40px;padding:9px 18px;font-size:14.5px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;white-space:nowrap}
+  .nav .nav-contact:hover{border-color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-b);font-weight:400;font-size:15px;border-radius:12px;padding:10px 12px 10px 20px;border:1px solid transparent;cursor:pointer;min-height:48px;transition:transform .35s cubic-bezier(.22,1,.36,1), background-color .35s ease, border-color .35s ease, opacity .35s ease}
+  .btn .arr{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:15px}
+  .btn-dark{background:var(--black);color:#fff;box-shadow:none}
+  .btn-dark .arr{background:#2C2C2C;color:#fff}
+  .btn-dark:hover{transform:translateY(-2px)}
+  .btn-light{background:#fff;color:#111;border-color:var(--line);box-shadow:none}
+  .btn-light .arr{background:var(--bg-soft);color:#111}
+  .btn-light:hover{transform:translateY(-2px)}
+  .btn-white{background:#fff;color:#111}
+  .btn-white .arr{background:#111;color:#fff}
+  .btn-start{background:linear-gradient(90deg,#5DFC45 0%,#97FC3E 50%,#CCFC3E 100%);color:#111111;border-color:transparent;box-shadow:none}
+  .btn-start .arr{background:#111111;color:#fff}
+  .btn-start:hover{transform:translateY(-2px)}
+  .btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none;padding:10px 20px}
+  .btn-outline:hover{border-color:var(--ink)}
+  .btn-sm{min-height:44px;padding:8px 10px 8px 16px;font-size:14px}
+  .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;place-items:center}
+  .menu-btn svg{width:20px;height:20px}
+  /* Dropdown overlays the hero (absolute inside the sticky shell, inset by the
+     same 20px page padding) instead of pushing the page down when it opens */
+  .mobile-menu{display:none;position:absolute;left:var(--page-pad);right:var(--page-pad);top:calc(100% + 8px);margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:none;padding:10px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:10px;font-weight:400}
+  .mobile-menu a:hover{background:var(--bg-soft)}
+  /* Just above the mobile-menu breakpoint the centred links run tight — slim them slightly */
+  @media(max-width:920px){ .nav{gap:8px;padding-left:14px} .nav-links{gap:2px} .nav-links a{padding:9px 9px;font-size:14.5px} }

@@ -1,0 +1,54 @@
+/* @file sections/projects/showcase.css — Project showcase page, gallery grid, lightbox */
+  /* ---------- Project showcase page — premium visitor gallery ---------- */
+  /* The header is in flow (sticky), so showcase pages need only the same
+     28px gap below it as the hero — not the old fixed-header clearance */
+  .pview{padding:28px 0 48px}
+  .pview.enter .pview-inner{animation:viewIn .55s cubic-bezier(.22,1,.36,1) both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .pv-top{display:flex;align-items:center;margin-bottom:26px}
+  .back-link{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);box-shadow:none;color:var(--ink);font-weight:400;font-size:14.5px;padding:10px 18px 10px 12px;border-radius:999px;transition:transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;min-height:48px}
+  .back-link svg{width:19px;height:19px;flex:none}
+  .back-link:hover{transform:translateY(-2px);box-shadow:none}
+  .back-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .pv-head{max-width:720px;margin-bottom:34px}
+  .pv-cat{font-size:13px;font-weight:400;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .pv-title{font-size:clamp(34px,4.6vw,52px);font-weight:500;margin-top:10px}
+  .pv-desc{color:var(--muted);font-size:16.5px;line-height:1.6;margin-top:14px}
+  .gal-empty{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:56px 24px;text-align:center;box-shadow:none}
+  .gal-empty .ge-ic{width:56px;height:56px;border-radius:16px;background:var(--bg-soft);display:grid;place-items:center;margin:0 auto 16px;color:var(--muted)}
+  .gal-empty h3{font-size:22px}
+  .gal-empty p{color:var(--muted);font-size:15px;max-width:420px;margin:10px auto 0;line-height:1.55}
+  /* ---------- Gallery — original proportions (4:5 designs shown whole, no cropping) ---------- */
+  .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .g-item{display:block;width:100%}
+  .g-media{position:relative;border-radius:20px;overflow:hidden;box-shadow:none;border:1px solid var(--line);background:#fff;width:100%;cursor:zoom-in;line-height:0}
+  
+  .g-media img{width:100%;height:auto;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+  /* Organic Products Ads Design gallery — smooth rounded corners on the supplied photo */
+  .gal-grid.is-organic .g-media{border-radius:24px}
+  .gal-grid.is-organic .g-media img{border-radius:24px}
+  .g-item:hover .g-media img{transform:scale(1.045)}
+  .g-media:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .g-view{position:absolute;right:12px;bottom:12px;background:rgba(8,8,8,.86);color:#fff;font-size:12px;font-weight:400;letter-spacing:.02em;padding:8px 13px;border-radius:999px;line-height:1.2;opacity:0;transform:translateY(6px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
+  .g-item:hover .g-view,.g-media:focus-visible .g-view{opacity:1;transform:none}
+  @media (hover:none){.g-view{opacity:1;transform:none}}
+  @media(max-width:1020px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.gal-grid{grid-template-columns:1fr;gap:16px}.pview{padding-top:20px}}
+  .pv-behance{display:flex;justify-content:center;margin-top:36px}
+  .pv-behance[hidden]{display:none}
+  .pv-behance .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  /* ---------- Lightbox — full-screen preview at natural proportions ---------- */
+  .lb-back{position:fixed;inset:0;z-index:110;background:rgba(8,8,8,.94);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+  .lb-back.open{display:flex}
+  .lb-fig{margin:0;display:flex;align-items:center;justify-content:center;max-width:94vw}
+  .lb-wrap{position:relative;line-height:0;animation:lbIn .35s cubic-bezier(.22,1,.36,1) both}
+  .lb-wrap img{display:block;width:auto;height:auto;max-width:min(88vw,600px);max-height:84vh;border-radius:18px;border:1px solid rgba(255,255,255,.22);background:#fff}
+  .lb-count{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(15,15,15,.78);color:#fff;font-size:13px;font-weight:400;padding:7px 12px;border-radius:999px;z-index:3;line-height:1.2;white-space:nowrap}
+  @keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .lb-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,20,.7);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;z-index:3}
+  .lb-close:hover{background:#fff;color:#000}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,20,.7);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center;z-index:3;line-height:1}
+  .lb-nav:hover{background:#fff;color:#000}
+  .lb-prev{left:14px}.lb-next{right:14px}
+  @media(max-width:640px){.lb-nav{width:42px;height:42px;font-size:20px}.lb-prev{left:8px}.lb-next{right:8px}.lb-back{padding:14px}}
+  @media (prefers-reduced-motion: reduce){.pview.enter .pview-inner{animation:none}.lb-wrap{animation:none}.g-media img{transition:none}}
